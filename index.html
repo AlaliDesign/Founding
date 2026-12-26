@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حكام وملوك السعودية | العلالي للبرمجة</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2438;
+      --gold: #d4af37;
+      --gold-light: #f3d26b;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #131d33 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-light);
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: linear-gradient(145deg, #243044, #141c2b);
+      color: var(--text-main);
+      border: 1px solid var(--gold-dim);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+    }
+
+    .btn-gold {
+      background: linear-gradient(145deg, #e5c158, #b88a1e);
+      color: #0b0f19;
+      border: none;
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(145deg, #f3d26b, #c99a26);
+      color: #0b0f19;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 16px 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .hero .hint {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .state-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .state-card:hover {
+      border-color: var(--gold);
+    }
+
+    .state-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .state-badge {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-dim);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .state-title {
+      font-size: 1.12rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .state-period {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .rulers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .ruler-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 48px;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .ruler-btn:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold-dim);
+      transform: translateX(-4px);
+    }
+
+    .ruler-name {
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .ruler-years {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #0f172a;
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 740px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .modal-header h2 {
+      color: var(--gold-light);
+      font-size: 1.3rem;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: #ef4444;
+    }
+
+    .bio-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .story-box {
+      background: rgba(16, 185, 129, 0.08);
+      border-right: 4px solid #10b981;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      color: #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .story-label {
+      color: #34d399;
+      font-weight: bold;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      margin: 14px 0 10px;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+      padding-bottom: 6px;
+    }
+
+    .event-card {
+      background: rgba(255, 255, 255, 0.03);
+      border-right: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .event-year {
+      color: var(--gold-light);
+      font-weight: bold;
+      font-size: 0.88rem;
+    }
+
+    .event-title {
+      font-size: 1.02rem;
+      font-weight: bold;
+      margin: 2px 0 6px;
+    }
+
+    .event-meta {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-dim);
+      background: #1e293b;
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      font-family: inherit;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.98rem;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding: 14px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>العلالي للبرمجة</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-gold" onclick="openQuiz()">اختبر معلوماتك</button>
+        <button class="btn" onclick="openSearch()">بحث</button>
+        <button class="btn" onclick="toggleFullScreen()">ملء الشاشة</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1>حكام وملوك السعودية</h1>
+      <div class="subtitle">مِنْ تَأْسِيسِ الدِّرْعِيَّةِ عَامَ ١١٣٩ هـ إِلَى الْعَهْدِ الزَّاهِرِ</div>
+      <div class="hint">اضغط على اسم أي إمام أو ملك لعرض قصته والأحداث والحروب التي وقعت في عهده فقط</div>
+    </div>
+
+    <div class="states-grid" id="statesContainer"></div>
+
+    <footer>
+      تصميم وبرمجة: محمد العلالي (العلالي للبرمجة)
+    </footer>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">عنوان</h2>
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const saudiData = [
+      {
+        id: 1,
+        name: "الدولة السعودية الأولى",
+        shortName: "الدولة السعودية الأولى",
+        period: "1139هـ - 1233هـ • 4 أئمة",
+        rulers: [
+          {
+            name: "الإمام محمد بن سعود",
+            years: "1139 - 1179هـ",
+            bio: "مؤسس الدولة السعودية الأولى، أرسى دعائم الحكم والاستقرار في الدرعية عام 1139هـ وعقد ميثاق الدرعية مع الشيخ محمد بن عبدالوهاب.",
+            story: "حين أبدى البعض تخوفاً من تبعات نصرة الدعوة في الدرعية، قال الإمام محمد بن سعود كلمته الخالدة: «أبشر بالمنعة، فهذه بلادك وهي في ذمتنا، والله لا نتركك أبداً»؛ فكان هذا الوفاء حجر الأساس لقيام الدولة.",
+            events: [
+              { year: "1139هـ", title: "تأسيس الدولة السعودية الأولى", parties: "الإمام محمد بن سعود", result: "إعلان قيام الإمارة المستقرة في الدرعية." },
+              { year: "1157هـ", title: "ميثاق الدرعية", parties: "الإمام محمد بن سعود والشيخ محمد بن عبدالوهاب", result: "التعاهد على نصرة الدعوة الإصلاحية وتوحيد البلاد." },
+              { year: "1159هـ", title: "بداية حملات دهام بن دواس (الرياض)", parties: "الإمام محمد بن سعود ودهام بن دواس", result: "سلسلة مواجهات دفاعية وهجومية لتأمين جنوب الدرعية." },
+              { year: "1178هـ", title: "معركة الحاير", parties: "القوات السعودية وقوات حاكم نجران", result: "مواجهة قاسية انتهت بصلح وحفظ هيبة الدرعية." }
+            ]
+          },
+          {
+            name: "الإمام عبدالعزيز بن محمد",
+            years: "1179 - 1218هـ",
+            bio: "واصل توحيد نجد وضم الأحساء، وبلغت الدولة في عهده اتساعاً كبيراً حتى استُشهد في جامع الطريف بالدرعية عام 1218هـ.",
+            story: "عُرف بزهده وعدله؛ فكان يخرج بنفسه لتفقد أحوال الناس والفقراء، واستُشهد ساجداً في صلاة العصر داخل جامع الطريف بالدرعية ليبقى ذكره رمزاً للتضحية.",
+            events: [
+              { year: "1187هـ", title: "ضم الرياض", parties: "الإمام عبدالعزيز بن محمد ودهام بن دواس", result: "دخول الرياض تحت حكم الدرعية بعد صراع طويل." },
+              { year: "1208هـ", title: "ضم الأحساء", parties: "القوات السعودية وبنو خالد", result: "تأمين الساحل الشرقي وبسط النفوذ على شرق الجزيرة." },
+              { year: "1218هـ", title: "استشهاد الإمام عبدالعزيز", parties: "داخل جامع الطريف بالدرعية", result: "اغتيل غدراً أثناء الصلاة وتولى ابنه سعود الحكم." }
+            ]
+          },
+          {
+            name: "الإمام سعود بن عبدالعزيز",
+            years: "1218 - 1229هـ",
+            bio: "عُرف بـ(سعود الكبير)، وصلت الدولة في عهده إلى أقصى اتساع لها وشهدت استقراراً وازدهاراً أمنياً وعلمياً.",
+            story: "كان يجمع بين الحزم العسكري والرفق بالرعية، واهتم بتأمين قوافل الحج وتنظيم القضاء حتى صار المسافر يقطع البلاد آمناً لا يخشى إلا الله.",
+            events: [
+              { year: "1220هـ", title: "دخول الحرمين الشريفين", parties: "الإمام سعود بن عبدالعزيز والأشراف", result: "بسط النفوذ على مكة والمدينة وتأمين طرق الحج." },
+              { year: "1226هـ", title: "معركة وادي الصفراء", parties: "الدولة السعودية وحملة طوسون باشا", result: "صدّ الحملة العثمانية الأولى وإلحاق خسائر بها." },
+              { year: "1227هـ", title: "سقوط المدينة المنورة", parties: "حملة طوسون باشا وحامية المدينة", result: "استعادة القوات العثمانية للمدينة المنورة." }
+            ]
+          },
+          {
+            name: "الإمام عبدالله بن سعود",
+            years: "1229 - 1233هـ",
+            bio: "آخر أئمة الدولة السعودية الأولى، قاد الدفاع عن الدرعية ضد الحملات العثمانية حتى سقوطها عام 1233هـ.",
+            story: "حين اشتد الحصار على الدرعية وطال، آثر الإمام عبدالله حقن دماء الأهالي وتسليم نفسه شريطة ألا تُمس أرواح الناس، وخرج مرفوع الرأس في مشهد مؤثر من تاريخ الوفاء.",
+            events: [
+              { year: "1230هـ", title: "معركة بسل", parties: "الدولة السعودية ومحمد علي باشا", result: "تراجع القوات السعودية في الحجاز وبدء تقدم الحملات." },
+              { year: "1232 - 1233هـ", title: "معارك القصيم والرس", parties: "الإمام عبدالله وإبراهيم باشا", result: "صمود طويل قبل وصول الجيش إلى الدرعية." },
+              { year: "1233هـ", title: "حصار وسقوط الدرعية", parties: "الإمام عبدالله وإبراهيم باشا", result: "انتهاء الدولة السعودية الأولى بعد حصار دام 6 أشهر." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "الدولة السعودية الثانية",
+        shortName: "الدولة السعودية الثانية",
+        period: "1240هـ - 1309هـ • 5 أئمة",
+        rulers: [
+          {
+            name: "الإمام تركي بن عبدالله",
+            years: "1240 - 1249هـ",
+            bio: "مؤسس الدولة السعودية الثانية، نجح في طرد الحاميات العثمانية واتخذ الرياض عاصمة للبلاد بدلاً من الدرعية المدمرة.",
+            story: "لم ييأس بعد سقوط الدرعية، بل ظل يجمع الرجال ويعيد الكرّة حتى دخل الرياض ليلاً عام 1240هـ وأعاد للجزيرة العربية كيانها من جديد.",
+            events: [
+              { year: "1240هـ", title: "استرداد الرياض وتأسيس الدولة الثانية", parties: "الإمام تركي والحامية العثمانية", result: "قيام الدولة السعودية الثانية وعاصمتها الرياض." },
+              { year: "1245هـ", title: "ضم الأحساء (معركة السبية)", parties: "الإمام تركي وبنو خالد", result: "عودة المنطقة الشرقية إلى حكم الدولة." },
+              { year: "1249هـ", title: "استشهاد الإمام تركي", parties: "الرياض", result: "استشهاده غدراً وتولي ابنه فيصل الحكم." }
+            ]
+          },
+          {
+            name: "الإمام فيصل بن تركي",
+            years: "1250 - 1282هـ",
+            bio: "حكم على فترتين، وأعاد توحيد معظم مناطق نجد والأحساء ونشر الأمن والاستقرار بعد عودته من الأسر في مصر.",
+            story: "رغم الأسر والظروف القاسية في مصر، بقي وفياً لعهده؛ فلما عاد إلى نجد التف حوله الناس وأعاد بناء الدولة حتى أصيب بالبصر في أواخر عمره وبقي حازماً عادلاً.",
+            events: [
+              { year: "1254هـ", title: "معركة الدلم والأسر في مصر", parties: "الإمام فيصل وخورشيد باشا", result: "نهاية الفترة الأولى ونقله إلى مصر." },
+              { year: "1259هـ", title: "العودة من مصر وتولي الحكم مجدداً", parties: "الإمام فيصل وعبدالله بن ثنيان", result: "بداية فترة استقرار دامت 22 عاماً." }
+            ]
+          },
+          {
+            name: "الإمام عبدالله بن فيصل",
+            years: "1282 - 1288هـ",
+            bio: "تولى الحكم بعد وفاة والده (وحكم أيضاً في فترات لاحقة)، وواجه تحديات داخلية وخارجية صعبة.",
+            story: "تميّز عهده بصراع مرير على الحكم بين الإخوة، وهو درس تاريخي بليغ في أن الخلاف الداخلي يفتح الباب أمام التدخلات الخارجية.",
+            events: [
+              { year: "1287هـ", title: "معركة جودة", parties: "الإمام عبدالله وأخوه سعود", result: "تقدم قوات سعود نحو الرياض واضطرار عبدالله لمغادرتها." },
+              { year: "1288هـ", title: "دخول العثمانيين إلى الأحساء", parties: "الدولة العثمانية والأحساء", result: "خسارة المنطقة الشرقية لصالح العثمانيين." }
+            ]
+          },
+          {
+            name: "الإمام سعود بن فيصل",
+            years: "1288 - 1291هـ",
+            bio: "تولى الحكم في الرياض خلال فترة اضطرابات داخلية قصيرة حتى وفاته عام 1291هـ.",
+            story: "خاض عدة معارك في نجد وسط انقسامات حادة، ولم تطل أيامه كثيراً حتى توفي عام 1291هـ.",
+            events: [
+              { year: "1288هـ", title: "السيطرة على الرياض", parties: "الإمام سعود بن فيصل", result: "إعلانه إماماً للبلاد في فترة اضطراب." },
+              { year: "1290هـ", title: "معركة طلال", parties: "الإمام سعود وقبيلة عتيبة", result: "مواجهة قاسية واستمرار التوترات الأمنية." }
+            ]
+          },
+          {
+            name: "الإمام عبدالرحمن بن فيصل",
+            years: "1307 - 1309هـ",
+            bio: "آخر أئمة الدولة السعودية الثانية ووالد الملك عبدالعزيز، غادر الرياض بعد معركة حريملاء وتوجه إلى الكويت.",
+            story: "حين غادر الرياض مصطحباً ابنه الشاب عبدالعزيز، زرع فيه العزيمة والأمل؛ فكانت تلك الرحلة بداية الحلم الذي تحقق باسترداد الرياض.",
+            events: [
+              { year: "1308هـ", title: "معركة المليداء", parties: "أهل القصيم ضد ابن رشيد", result: "تراجع نفوذ الدولة الثانية في نجد." },
+              { year: "1309هـ", title: "معركة حريملاء", parties: "الإمام عبدالرحمن وابن رشيد", result: "نهاية الدولة السعودية الثانية." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: "المملكة العربية السعودية (الثالثة)",
+        shortName: "الدولة السعودية الثالثة",
+        period: "1319هـ - حتى الآن • 7 ملوك",
+        rulers: [
+          {
+            name: "الملك عبدالعزيز بن عبدالرحمن",
+            years: "1319 - 1373هـ",
+            bio: "مؤسس المملكة العربية السعودية وموحدها، استرد الرياض عام 1319هـ ووحد أرجاء البلاد وأسس الدولة الحديثة.",
+            story: "بستين رجلاً فقط اقتحم قصر المصمك في ليلة شتوية عام 1319هـ؛ لم يكن يملك مالاً ولا جيشاً كبيراً، لكنه كان يملك إيماناً راسخاً بأن الحق سيعود لأهله.",
+            events: [
+              { year: "1319هـ", title: "استرداد الرياض", parties: "الملك عبدالعزيز ورجاله ضد حامية ابن رشيد", result: "انطلاقة تأسيس الدولة السعودية الثالثة." },
+              { year: "1322هـ", title: "معركتا البكيرية وشنانة", parties: "الملك عبدالعزيز وابن رشيد", result: "تثبيت النفوذ في القصيم." },
+              { year: "1331هـ", title: "ضم الأحساء والقطيف", parties: "الملك عبدالعزيز والحامية العثمانية", result: "إنهاء الوجود العثماني المباشر شرقاً." },
+              { year: "1343 - 1344هـ", title: "ضم الحجاز", parties: "الملك عبدالعزيز والأشراف", result: "اكتمال توحيد الطائف ومكة والمدينة وجدة." },
+              { year: "1347هـ", title: "معركة السبلة", parties: "الملك عبدالعزيز وبعض المعارضين", result: "ترسيخ سلطة الدولة المركزية." },
+              { year: "1351هـ", title: "توحيد المملكة العربية السعودية", parties: "الأمر الملكي", result: "إعلان توحيد البلاد باسم المملكة." }
+            ]
+          },
+          {
+            name: "الملك سعود بن عبدالعزيز",
+            years: "1373 - 1384هـ",
+            bio: "أول ملك بعد المؤسس، شهد عهده توسعاً كبيراً في التعليم وإنشاء الوزارات والمؤسسات الحكومية.",
+            story: "أولى التعليم والمدارس والجامعات عناية خاصة، فانتشرت المدارس في القرى والمدن وبدأ جيل جديد يقود مؤسسات الدولة.",
+            events: [
+              { year: "1373هـ", title: "تشكيل مجلس الوزراء وتأسيس الوزارات", parties: "الدولة السعودية", result: "تنظيم الإدارة الحديثة للدولة." },
+              { year: "1375هـ", title: "أول توسعة سعودية للمسجد الحرام", parties: "الحرم المكي", result: "توسعة المسعى والرواق لخدمة الحجاج." },
+              { year: "1377هـ", title: "تأسيس جامعة الملك سعود", parties: "التعليم العالي", result: "أول جامعة في المملكة." }
+            ]
+          },
+          {
+            name: "الملك فيصل بن عبدالعزيز",
+            years: "1384 - 1395هـ",
+            bio: "قائد النهضة الحديثة والتضامن الإسلامي والسياسة الخارجية الحكيمة، وصاحب مواقف تاريخية بارزة.",
+            story: "في أزمة النفط عام 1393هـ قال كلمته الشهيرة: «نحن كنا وعشنا بدوياً نأكل التمر ونشرب الحليب ونحن مستعدون للعودة إلى ذلك»؛ موقف جسّد العزة والمبدأ.",
+            events: [
+              { year: "1385هـ", title: "دعوة التضامن الإسلامي", parties: "العالم الإسلامي", result: "تمهيد لقيام منظمة التعاون الإسلامي." },
+              { year: "1393هـ", title: "قرار حظر النفط أثناء حرب أكتوبر", parties: "حرب رمضان 1973م", result: "موقف تاريخي لدعم القضايا العربية." },
+              { year: "1395هـ", title: "استشهاد الملك فيصل", parties: "الرياض", result: "رحيله بعد مسيرة إصلاح وتحديث." }
+            ]
+          },
+          {
+            name: "الملك خالد بن عبدالعزيز",
+            years: "1395 - 1402هـ",
+            bio: "شهد عهده طفرة عمرانية واقتصادية ضخمة وتوسعاً كبيراً في البنية التحتية والخدمات.",
+            story: "عُرف ببساطته وقربه من الناس، وفي عهده انطلقت مشاريع الجبيل وينبع الصناعية وتأسس مجلس التعاون الخليجي.",
+            events: [
+              { year: "1395 - 1400هـ", title: "مشاريع الجبيل وينبع الصناعية", parties: "التنمية الاقتصادية", result: "بناء قاعدة صناعية كبرى." },
+              { year: "1400هـ", title: "حادثة اقتحام الحرم المكي", parties: "الأمن السعودي", result: "تحرير المسجد الحرام وإعادة الأمن." },
+              { year: "1401هـ", title: "تأسيس مجلس التعاون الخليجي", parties: "دول الخليج الست", result: "قمة الرياض وتوحيد الصف الخليجي." }
+            ]
+          },
+          {
+            name: "الملك فهد بن عبدالعزيز",
+            years: "1402 - 1426هـ",
+            bio: "أول من حمل لقب خادم الحرمين الشريفين، شهد عهده أكبر توسعة للحرمين وإصدار الأنظمة الأساسية للدولة.",
+            story: "حين أراد أن يختار لنفسه لقباً يليق بخدمة الحرمين، رفض الألقاب الفخمة واختار «خادم الحرمين الشريفين»، وقاد تحالف تحرير الكويت عام 1411هـ.",
+            events: [
+              { year: "1406هـ", title: "اعتماد لقب خادم الحرمين الشريفين", parties: "الملك فهد", result: "ترسيخ معنى الخدمة والتواضع." },
+              { year: "1411هـ", title: "حرب تحرير الكويت", parties: "المملكة والتحالف الدولي", result: "تحرير الكويت وحماية أمن الحدود." },
+              { year: "1412هـ", title: "إصدار النظام الأساسي للحكم", parties: "تنظيم الدولة", result: "إصدار نظام المناطق والشورى." }
+            ]
+          },
+          {
+            name: "الملك عبدالله بن عبدالعزيز",
+            years: "1426 - 1436هـ",
+            bio: "عُرف بمبادراته الإنسانية والوطنية وإطلاق برنامج الابتعاث وتوسعات الحرمين والمدن الاقتصادية.",
+            story: "كان يوصي طلاب الابتعاث دائماً بأن يكونوا سفراءً لبلادهم بأخلاقهم وعلمهم، وأمر بفتح المستشفيات لاستقبال الجرحى والمحتاجين من كل مكان.",
+            events: [
+              { year: "1426هـ", title: "إطلاق برنامج خادم الحرمين للابتعاث", parties: "التعليم العالي", result: "تأهيل أجيال في أرقى جامعات العالم." },
+              { year: "1430هـ", title: "مواجهات الحد الجنوبي", parties: "القوات السعودية", result: "تطهير الشريط الحدودي وتأمينه." },
+              { year: "1432هـ", title: "التوسعة السعودية الثالثة للحرم المكي", parties: "المسجد الحرام", result: "أكبر توسعة في تاريخ المسجد الحرام." }
+            ]
+          },
+          {
+            name: "الملك سلمان بن عبدالعزيز",
+            years: "1436هـ - حتى الآن",
+            bio: "خادم الحرمين الشريفين، أُطلقت في عهده رؤية السعودية 2030 لبناء اقتصاد متنوع ومستقبل مزدهر.",
+            story: "في ذروة جائحة كورونا عام 1441هـ، وجّه بعلاج كل مقيم ومخالف مجاناً دون تفرقة، ليُسجّل موقفاً إنسانياً يفتخر به الجميع.",
+            events: [
+              { year: "1436هـ", title: "عاصفة الحزم وإعادة الأمل", parties: "التحالف العربي", result: "حماية أمن المملكة ودعم الشرعية." },
+              { year: "1437هـ", title: "إطلاق رؤية السعودية 2030", parties: "التحول الوطني", result: "نهضة شاملة وتنويع للاقتصاد." },
+              { year: "1441هـ", title: "مواجهة جائحة كورونا ورئاسة G20", parties: "المملكة", result: "حماية الإنسان واستضافة قمة العشرين." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function renderStates() {
+      const container = document.getElementById('statesContainer');
+      container.innerHTML = saudiData.map(state => `
+        <div class="state-card">
+          <div class="state-header">
+            <div class="state-badge">${state.id}</div>
+            <div class="state-title">${state.name}</div>
+            <div class="state-period">${state.period}</div>
+          </div>
+          <button class="btn btn-gold" style="width:100%;" onclick="openAllStateEvents(${state.id})">
+            أبرز الأحداث التاريخية
+          </button>
+          <div class="rulers-list">
+            ${state.rulers.map((r, i) => `
+              <button class="ruler-btn" onclick="openRuler(${state.id}, ${i})">
+                <span class="ruler-name">${r.name}</span>
+                <span class="ruler-years">${r.years}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    function closeModalOnOverlay(e) {
+      if (e.target.id === 'modalOverlay') closeModal();
+    }
+
+    function openRuler(stateId, index) {
+      const state = saudiData.find(s => s.id === stateId);
+      const r = state.rulers[index];
+      const eventsHtml = r.events.map(ev => `
+        <div class="event-card">
+          <div class="event-year">${ev.year}</div>
+          <div class="event-title">${ev.title}</div>
+          <div class="event-meta"><strong>الأطراف / الجهة:</strong> ${ev.parties}</div>
+          <div class="event-meta"><strong>النتيجة:</strong> ${ev.result}</div>
+        </div>
+      `).join('');
+
+      const html = `
+        <div class="bio-box">
+          <div class="event-year">${state.shortName} • ${r.years}</div>
+          <div class="event-meta" style="margin-top:6px; font-size:0.95rem;">${r.bio}</div>
+        </div>
+        <div class="story-box">
+          <div class="story-label">قصة وموقف مؤثر من عهده</div>
+          <div>${r.story}</div>
+        </div>
+        <div class="section-subtitle">الأحداث والمعارك التي وقعت في عهد ${r.name} فقط:</div>
+        ${eventsHtml}
+      `;
+      openModal(r.name, html);
+    }
+
+    function openAllStateEvents(stateId) {
+      const state = saudiData.find(s => s.id === stateId);
+      const html = state.rulers.map(r => `
+        <div class="section-subtitle">${r.name} (${r.years})</div>
+        ${r.events.map(ev => `
+          <div class="event-card">
+            <div class="event-year">${ev.year}</div>
+            <div class="event-title">${ev.title}</div>
+            <div class="event-meta"><strong>النتيجة:</strong> ${ev.result}</div>
+          </div>
+        `).join('')}
+      `).join('');
+      openModal(`أبرز أحداث ${state.shortName}`, html);
+    }
+
+    function openSearch() {
+      const html = `
+        <input type="text" class="search-input" id="searchBox" placeholder="ابحث باسم حاكم أو معركة أو قصة..." oninput="doSearch(this.value)">
+        <div id="searchResults"></div>
+      `;
+      openModal('بحث في الحكام والأحداث', html);
+      setTimeout(() => document.getElementById('searchBox').focus(), 100);
+    }
+
+    function doSearch(q) {
+      const resultsEl = document.getElementById('searchResults');
+      const query = q.trim();
+      if (!query) {
+        resultsEl.innerHTML = '';
+        return;
+      }
+      let out = '';
+      saudiData.forEach(s => {
+        s.rulers.forEach(r => {
+          if (r.name.includes(query) || r.bio.includes(query) || r.story.includes(query) || r.years.includes(query)) {
+            out += `<div class="event-card"><div class="event-year">حاكم • ${s.shortName}</div><div class="event-title">${r.name} (${r.years})</div><div class="event-meta">${r.bio}</div></div>`;
+          }
+          r.events.forEach(ev => {
+            if (ev.title.includes(query) || ev.year.includes(query) || ev.parties.includes(query) || ev.result.includes(query)) {
+              out += `<div class="event-card"><div class="event-year">${ev.year} • عهد ${r.name}</div><div class="event-title">${ev.title}</div><div class="event-meta">${ev.result}</div></div>`;
+            }
+          });
+        });
+      });
+      resultsEl.innerHTML = out || '<p style="color:#94a3b8;">لا توجد نتائج مطابقة.</p>';
+    }
+
+    const quizQuestions = [
+      { q: "في عهد أي إمام تم ضم الرياض عام 1187هـ؟", options: ["الإمام محمد بن سعود", "الإمام عبدالعزيز بن محمد", "الإمام تركي بن عبدالله"], answer: 1 },
+      { q: "في عهد أي ملك وقعت معركة السبلة عام 1347هـ؟", options: ["الملك عبدالعزيز", "الملك سعود", "الملك فيصل"], answer: 0 },
+      { q: "في عهد أي ملك تم اعتماد لقب خادم الحرمين الشريفين؟", options: ["الملك خالد", "الملك فهد", "الملك عبدالله"], answer: 1 }
+    ];
+
+    function openQuiz() {
+      showQuizQ(0, 0);
+    }
+
+    function showQuizQ(idx, score) {
+      if (idx >= quizQuestions.length) {
+        openModal('نتيجة الاختبار', `
+          <div style="text-align:center; padding:20px;">
+            <h3 style="color:var(--gold-light); font-size:1.5rem; margin-bottom:10px;">أحسنت!</h3>
+            <p style="font-size:1.2rem; margin-bottom:18px;">درجتك: ${score} من ${quizQuestions.length}</p>
+            <button class="btn btn-gold" onclick="openQuiz()">إعادة الاختبار</button>
+          </div>
+        `);
+        return;
+      }
+      const item = quizQuestions[idx];
+      const html = `
+        <p style="font-size:1.1rem; margin-bottom:16px;">${idx + 1}. ${item.q}</p>
+        ${item.options.map((opt, i) => `
+          <button class="quiz-option" onclick="showQuizQ(${idx + 1}, ${score + (i === item.answer ? 1 : 0)})">${opt}</button>
+        `).join('')}
+      `;
+      openModal('اختبر معلوماتك', html);
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    renderStates();
+  </script>
+</body>
+</html>
